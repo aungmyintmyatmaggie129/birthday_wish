@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "audio": "node scripts/generate-audio.mjs"
+    "music": "node scripts/generate-music.mjs",
+    "artwork": "node scripts/generate-artwork.mjs"
   },
   "dependencies": {
     "@fontsource-variable/caveat": "^5.3.1",
@@ -23,6 +24,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@breezystack/lamejs": "^1.2.7",
     "@types/howler": "^2.2.13",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

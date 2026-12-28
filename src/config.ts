@@ -81,3 +81,4 @@ export const birthday: BirthdayConfig = getBirthdayConfig(
 
 export const dateLabel = `${birthday.month} ${birthday.day}`
 export const signature = birthday.from || 'Aung Myint Myat'
+export const firstName = birthday.name.split(' ')[0] || birthday.name
