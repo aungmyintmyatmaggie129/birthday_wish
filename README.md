@@ -2,7 +2,7 @@
 
 A pastel-pink, romantic birthday website made for **Yoon Thiri Phyu** — built with Vite, React, TypeScript, Tailwind CSS v4, Motion and Howler.js.
 
-It opens with a pink loading screen full of floating hearts, then reveals a homepage with a welcome message, a decorative footer and four centred, interactive features, each in its own popup:
+It opens with a pink loading screen full of floating hearts, then reveals a homepage with a welcome message, a decorative footer and four illustrated feature cards — each opening its own popup:
 
 1. **Music Album** — a four-song playlist with cover art, play/pause, previous/next, a seek bar and live time. Playback only starts when *you* press play or pick a song; closing the popup stops the music and releases the audio resources.
 2. **Memories Album** — a staggered gallery of Polaroid photos. Tap a photo to open a full-screen viewer with previous/next buttons, arrow-key support, Escape to close and swipe on touch screens.
@@ -52,10 +52,10 @@ Each track is one entry in `src/features/music/musicData.ts`:
 ```ts
 {
   id: 1,
-  title: 'Our First Song',
-  artist: 'Aung Myint Myat',
-  cover: '/images/music-covers/song1.jpg',
-  src: '/music/song1.mp3',
+  title: 'သမုဒယနဲ့ချည်တဲ့နွယ်',
+  artist: 'G Fatt',
+  cover: '/images/music-covers/G_Fatt_Thamudaya.jpg',
+  src: '/music/G_Fatt_Thamudaya.mp3',
 }
 ```
 
@@ -75,26 +75,26 @@ Replace the placeholder illustrations in `public/images/memories/` with your own
 
 The letter copy lives in `src/features/letter/LetterContent.tsx` and the birthday message in `src/features/birthday/BirthdayCard.tsx`.
 
-## Placeholder media
+## Media
 
-The repository ships with original, hand-built placeholder media so it works out of the box:
+All four songs are real tracks, each with its own cover in `public/images/music-covers/`:
 
-- `public/music/song1.mp3 … song4.mp3` — four original instrumental tracks synthesised and MP3-encoded from scratch (`npm run music`, uses `scripts/generate-music.mjs` and `@breezystack/lamejs`).
-- `public/images/memories/memory-01.jpg … memory-08.jpg` — eight illustrated scenes drawn as SVG and rasterised with headless Chrome (`npm run artwork`, uses `scripts/generate-artwork.mjs`).
-- `public/images/music-covers/song1.jpg … song4.jpg` — matching album covers.
-- `public/images/decorations/{cake,hearts}.svg` — decorative illustrations.
+- `public/music/G_Fatt_Thamudaya.mp3` — "သမုဒယနဲ့ချည်တဲ့နွယ်" by G Fatt.
+- `public/music/Bunny_Phyoe_Kabar_ASatSat.mp3` — "ကမ္ဘာအဆက်ဆက်" by Bunny Phyoe Ft. Amera Hpone.
+- `public/music/D_Vision_On_Your_Shoulder.mp3` — "On Your Shoulder" by D-Vision.
+- `public/music/Yung_Hugo_Simp_For_You.mp3` — "Simp For You" by Yung Hugo Ft. Ye' ly.
 
-Both scripts need Chrome/Chromium (set `CHROME_PATH` if it is not in a standard location) and `sips` for JPG conversion on macOS. You never need to run them for the site to work — they are only there to regenerate or tweak the placeholders.
+The memories gallery still uses eight hand-illustrated placeholder scenes (`public/images/memories/memory-01.jpg … memory-08.jpg`) — swap them for your own photos whenever you like. `public/images/decorations/cake.svg` decorates the birthday card. The homepage feature-card artwork (vinyl, instant camera, envelope, gift) is drawn in code in `src/components/layout/FeatureArt.tsx`.
 
 ## Project structure
 
 ```
 public/
   images/
-    decorations/        cake.svg, hearts.svg
+    decorations/        cake.svg
     memories/           memory-01.jpg … memory-08.jpg
-    music-covers/       song1.jpg … song4.jpg
-  music/                song1.mp3 … song4.mp3
+    music-covers/       one cover per song
+  music/                four MP3 tracks
 src/
   App.tsx               loading curtain + which popup is open
   config.ts             names, age, date, URL overrides
@@ -114,6 +114,7 @@ src/
       Navbar.tsx
       Homepage.tsx
       FeatureCard.tsx
+      FeatureArt.tsx     hand-built illustrations for the four cards
   features/
     music/
       MusicModal.tsx    Howler lifecycle + state
@@ -133,9 +134,6 @@ src/
     birthday/
       BirthdayModal.tsx
       BirthdayCard.tsx  floating + 3D flip card
-scripts/
-  generate-music.mjs
-  generate-artwork.mjs
 ```
 
 ## Notes

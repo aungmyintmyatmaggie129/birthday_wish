@@ -1,6 +1,6 @@
 import { ArrowUpRight, Heart } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
 import { motion } from 'motion/react'
+import FeatureArt from './FeatureArt'
 import type { FeatureId } from '../../types'
 
 export type FeatureAccent = 'rose' | 'peach' | 'lilac' | 'butter'
@@ -11,55 +11,49 @@ interface FeatureCardProps {
   kicker: string
   description: string
   ctaLabel: string
-  icon: LucideIcon
   accent: FeatureAccent
   /** Position in the grid, used to stagger the entrance. */
   index: number
   onOpen: (id: FeatureId) => void
 }
 
-const ACCENTS: Record<
-  FeatureAccent,
-  { card: string; iconTile: string; halo: string; kicker: string; cta: string }
-> = {
+const ACCENTS: Record<FeatureAccent, { shell: string; stage: string; kicker: string; cta: string }> = {
   rose: {
-    card: 'from-[#fff2f6] via-white/90 to-[#ffe0ea]',
-    iconTile: 'from-rose-400 to-pink-500 shadow-[0_14px_26px_-14px_rgba(225,80,125,0.8)]',
-    halo: 'bg-rose-200/70',
+    shell: 'from-[#fff4f8] via-white to-[#ffe3ec]',
+    stage: 'from-[#ffd9e4] via-[#ffbdd2] to-[#f18cae]',
     kicker: 'text-rose-500',
     cta: 'bg-rose-500/10 text-rose-600 group-hover:bg-rose-500 group-hover:text-white',
   },
   peach: {
-    card: 'from-[#fff5ec] via-white/90 to-[#ffe5d2]',
-    iconTile: 'from-orange-300 to-rose-400 shadow-[0_14px_26px_-14px_rgba(230,120,95,0.75)]',
-    halo: 'bg-orange-200/70',
+    shell: 'from-[#fff7ef] via-white to-[#ffe7d6]',
+    stage: 'from-[#ffe9d3] via-[#ffd0b3] to-[#f6a585]',
     kicker: 'text-orange-500',
     cta: 'bg-orange-400/15 text-orange-600 group-hover:bg-orange-400 group-hover:text-white',
   },
   lilac: {
-    card: 'from-[#fbf1ff] via-white/90 to-[#f0ddff]',
-    iconTile: 'from-violet-400 to-fuchsia-400 shadow-[0_14px_26px_-14px_rgba(165,95,215,0.75)]',
-    halo: 'bg-violet-200/70',
+    shell: 'from-[#fbf5ff] via-white to-[#f0e0ff]',
+    stage: 'from-[#f1e2ff] via-[#dfc2fc] to-[#c59bf0]',
     kicker: 'text-violet-500',
     cta: 'bg-violet-400/15 text-violet-600 group-hover:bg-violet-400 group-hover:text-white',
   },
   butter: {
-    card: 'from-[#fff9ea] via-white/90 to-[#ffecca]',
-    iconTile: 'from-amber-300 to-orange-400 shadow-[0_14px_26px_-14px_rgba(225,150,60,0.8)]',
-    halo: 'bg-amber-200/70',
+    shell: 'from-[#fffaef] via-white to-[#ffedd0]',
+    stage: 'from-[#fff1d4] via-[#ffe0b0] to-[#fcc987]',
     kicker: 'text-amber-600',
     cta: 'bg-amber-400/20 text-amber-700 group-hover:bg-amber-400 group-hover:text-white',
   },
 }
 
-/** One of the four interactive cards on the homepage. */
+/**
+ * One of the four interactive cards on the homepage: an illustrated stage
+ * (vinyl, camera, envelope, gift) above a short title, line of copy and CTA.
+ */
 export default function FeatureCard({
   id,
   title,
   kicker,
   description,
   ctaLabel,
-  icon: Icon,
   accent,
   index,
   onOpen,
@@ -74,41 +68,44 @@ export default function FeatureCard({
       initial={{ opacity: 0, y: 26 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.42 + index * 0.09, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[1.75rem] border border-white/85 bg-gradient-to-br ${a.card} p-5 text-left shadow-petal-sm transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-petal focus-visible:-translate-y-1 focus-visible:shadow-petal active:scale-[0.985] sm:p-6 md:p-7`}
+      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[2.1rem] border border-white/90 bg-gradient-to-br ${a.shell} p-2.5 text-left shadow-petal-sm transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-petal focus-visible:-translate-y-1 focus-visible:shadow-petal active:scale-[0.99] sm:p-3`}
     >
+      {/* Illustrated stage */}
       <span
         aria-hidden="true"
-        className={`dot-texture pointer-events-none absolute -top-6 -right-8 size-36 rounded-full opacity-40 blur-[1px] ${a.halo}`}
-      />
-      <Heart
-        aria-hidden="true"
-        className="pointer-events-none absolute top-5 right-6 size-3.5 rotate-12 fill-rose-200 text-rose-200 transition-transform duration-500 group-hover:scale-125 group-hover:-rotate-6 sm:top-6 sm:right-7"
-      />
-
-      <span
-        className={`relative grid size-12 place-items-center rounded-2xl bg-gradient-to-br text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-6 group-hover:scale-105 sm:size-14 ${a.iconTile}`}
+        className={`art-stage relative block aspect-[16/9] w-full overflow-hidden rounded-[1.55rem] bg-gradient-to-br ${a.stage} shadow-[inset_0_1px_0_rgba(255,255,255,0.6),inset_0_-1.4rem_2rem_-1.4rem_rgba(120,40,75,0.3)] ring-1 ring-white/50`}
       >
-        <Icon className="size-6 sm:size-7" strokeWidth={1.9} aria-hidden="true" />
+        <span className="dot-texture pointer-events-none absolute inset-0 block opacity-25" />
+        <FeatureArt id={id} />
       </span>
 
-      <span className={`mt-5 block font-hand text-xl leading-none sm:text-2xl ${a.kicker}`}>{kicker}</span>
-      <span className="mt-1 block font-display text-[1.35rem] leading-tight font-semibold text-ink sm:text-2xl md:text-[1.7rem]">
-        {title}
-      </span>
-      <span className="mt-2 block text-sm leading-relaxed text-ink-soft sm:text-[0.95rem]">{description}</span>
-
-      <span className="mt-auto flex items-center justify-between gap-2 pt-5">
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors duration-300 sm:text-sm ${a.cta}`}
-        >
-          {ctaLabel}
-          <ArrowUpRight
-            className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:size-4"
-            aria-hidden="true"
-          />
+      {/* Copy */}
+      <span className="flex flex-1 flex-col px-2 pt-4 pb-2 sm:px-3 sm:pt-5 sm:pb-2.5">
+        <span className="flex items-center justify-between gap-2">
+          <span className={`font-hand text-xl leading-none sm:text-[1.4rem] ${a.kicker}`}>{kicker}</span>
+          <span className="font-display text-[11px] font-semibold tracking-[0.2em] text-ink-faint/75">
+            0{index + 1}
+          </span>
         </span>
-        <span className="font-display text-xs tracking-[0.18em] text-ink-faint/70" aria-hidden="true">
-          0{index + 1}
+        <span className="mt-1.5 block font-display text-[1.45rem] leading-[1.1] font-semibold text-ink sm:text-[1.65rem]">
+          {title}
+        </span>
+        <span className="mt-1.5 block text-sm leading-relaxed text-ink-soft">{description}</span>
+
+        <span className="mt-auto flex items-center justify-between gap-2 pt-4">
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors duration-300 sm:text-sm ${a.cta}`}
+          >
+            {ctaLabel}
+            <ArrowUpRight
+              className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:size-4"
+              aria-hidden="true"
+            />
+          </span>
+          <Heart
+            aria-hidden="true"
+            className="size-3.5 fill-rose-200 text-rose-200 transition duration-500 group-hover:scale-125 group-hover:fill-rose-400 group-hover:text-rose-400"
+          />
         </span>
       </span>
     </motion.button>

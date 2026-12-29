@@ -44,10 +44,17 @@ export default function LetterModal({ onClose }: LetterModalProps) {
               transition={{ duration: 0.22, ease: 'easeOut' }}
               className="flex flex-col items-center px-5 pt-10 pb-9 text-center sm:px-10 sm:pt-12 sm:pb-11"
             >
-              <p id="letter-title" className="font-hand text-2xl leading-none text-rose-500 sm:text-3xl">
-                a letter, just for you
-              </p>
-              <p className="mt-1 font-display text-xl font-semibold text-ink sm:text-2xl">Love Letter</p>
+              {/* The title steps aside while the flap swings up past it. */}
+              <motion.div
+                animate={{ opacity: stage === 'opening' ? 0 : 1 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+                className="relative z-20"
+              >
+                <p className="font-hand text-2xl leading-none text-rose-500 sm:text-3xl">a letter, just for you</p>
+                <p id="letter-title" className="mt-1 font-display text-xl font-semibold text-ink sm:text-2xl">
+                  Love Letter
+                </p>
+              </motion.div>
 
               <div className="envelope-scene mt-9 mb-2">
                 <button

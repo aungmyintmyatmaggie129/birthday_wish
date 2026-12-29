@@ -1,9 +1,9 @@
-import { Disc3, Gift, Heart, Images, Mail, Sparkles } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import { Heart, Sparkles } from 'lucide-react'
 import { motion } from 'motion/react'
 import FeatureCard from './FeatureCard'
 import type { FeatureAccent } from './FeatureCard'
 import { birthday, dateLabel, signature } from '../../config'
+import { numberToWords } from '../../lib/numberToWords'
 import type { FeatureId } from '../../types'
 
 interface HomepageProps {
@@ -16,7 +16,6 @@ interface FeatureMeta {
   kicker: string
   description: string
   ctaLabel: string
-  icon: LucideIcon
   accent: FeatureAccent
 }
 
@@ -25,36 +24,32 @@ const FEATURES: FeatureMeta[] = [
     id: 'music',
     title: 'Music Album',
     kicker: 'press play, my love',
-    description: 'Four little melodies I picked just for you — our first song, your favourite tune, and a slow dance in the kitchen.',
+    description: 'Our songs, gathered into one little mixtape.',
     ctaLabel: 'Open album',
-    icon: Disc3,
     accent: 'rose',
   },
   {
     id: 'memories',
     title: 'Memories Album',
     kicker: 'a few favourite moments',
-    description: 'A tiny stack of Polaroids from our story so far. Tap one to see it up close and remember it with me.',
+    description: 'Polaroids of our favourite days, from golden hours to rainy ones.',
     ctaLabel: 'View memories',
-    icon: Images,
     accent: 'peach',
   },
   {
     id: 'letter',
     title: 'Love Letter',
     kicker: 'words from my heart',
-    description: 'Something I wanted to say properly, sealed in an envelope just for you. Open it whenever you are ready.',
+    description: 'A few things I wanted to say, sealed with a little heart.',
     ctaLabel: 'Read letter',
-    icon: Mail,
     accent: 'lilac',
   },
   {
     id: 'birthday',
     title: 'Birthday Card',
     kicker: 'one more little wish',
-    description: 'A card with a little flip, a little cake and a very big happy birthday wish waiting inside.',
+    description: 'A tiny card with a very big happy birthday wish inside.',
     ctaLabel: 'Open card',
-    icon: Gift,
     accent: 'butter',
   },
 ]
@@ -115,9 +110,9 @@ export default function Homepage({ onOpen }: HomepageProps) {
           transition={{ delay: 0.26, duration: 0.55, ease: 'easeOut' }}
           className="mx-auto mt-5 max-w-xl text-pretty text-[0.95rem] leading-relaxed text-ink-soft sm:text-lg"
         >
-          Twenty-four years of you — and somehow you make every ordinary day feel like a little celebration. I
-          couldn&rsquo;t wrap up the stars, so I made you four little things instead. Open them slowly, in any order
-          you like.
+          {numberToWords(birthday.age, true)} years of you — and somehow you make every ordinary day feel like a
+          little celebration. I couldn&rsquo;t wrap up the stars, so I made you four little things instead. Open them
+          slowly, in any order you like.
         </motion.p>
 
         <motion.p
@@ -155,7 +150,6 @@ export default function Homepage({ onOpen }: HomepageProps) {
               kicker={feature.kicker}
               description={feature.description}
               ctaLabel={feature.ctaLabel}
-              icon={feature.icon}
               accent={feature.accent}
               index={index}
               onOpen={onOpen}

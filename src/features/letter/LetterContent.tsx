@@ -1,5 +1,6 @@
 import { Heart } from 'lucide-react'
 import { birthday, dateLabel, signature } from '../../config'
+import { numberToWords } from '../../lib/numberToWords'
 
 /**
  * The paper of the love letter. It scrolls inside itself on small screens so
@@ -27,8 +28,8 @@ export default function LetterContent() {
 
       <div className="mt-5 space-y-4 text-[0.95rem] leading-[1.8] text-ink sm:text-base sm:leading-[1.85]">
         <p>
-          Happy birthday, my love. Twenty-four looks so beautiful on you — but honestly, you have made every single
-          age look like my favourite one.
+          Happy birthday, my love. {numberToWords(birthday.age, true)} looks so beautiful on you — but honestly, you
+          have made every single age look like my favourite one.
         </p>
         <p>
           Thank you for the laughter that turns ordinary days into memories, for your patience when I am being a
